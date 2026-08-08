@@ -17,4 +17,5 @@ jobs:
         with:
           node-version: "22"
       - run: python -m unittest discover compose-music/tests
+      - run: python -m unittest discover html-slides/tests
       - run: node evals/run-compose-music-evals.mjs --dry-run
