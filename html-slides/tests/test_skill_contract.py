@@ -11,19 +11,42 @@ class HtmlSlidesSkillContractTests(unittest.TestCase):
         cls.skill_md = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
         cls.openai_yaml = (SKILL_DIR / "agents" / "openai.yaml").read_text(encoding="utf-8")
 
-    def test_skill_frontmatter_and_instructions_are_present(self):
+    def test_skill_frontmatter_targets_web_native_html_presentations(self):
         self.assertTrue(self.skill_md.startswith("---\n"))
         self.assertIn("name: html-slides", self.skill_md)
-        self.assertIn(
-            "description: HTMLで連続スクロール型のプレゼンテーションやスライドを設計・制作する。",
-            self.skill_md,
-        )
-        for instruction in [
-            "一枚の連続したHTMLとして構成し、章の境界をグラデーションと余白で自然につなぐ。",
-            "背景を画面幅いっぱいに流し、その上に背景の色と光を透過するLiquid Glassサイドバーを固定する。",
-            "現在地ナビ、左下タイマー、右下の章別注釈を実装し、レスポンシブ対応と動作検証を行う。",
+        for trigger in [
+            "連続スクロール型",
+            "Liquid Glass",
+            "スクロール連動アニメーション",
+            "sticky表現",
         ]:
-            self.assertIn(instruction, self.skill_md)
+            self.assertIn(trigger, self.skill_md)
+
+    def test_skill_defines_the_complete_scroll_presentation_experience(self):
+        for section in [
+            "# HTML Slides",
+            "## Core Experience",
+            "## Liquid Glass Interface",
+            "## Scroll Interaction",
+            "## Implementation And Validation",
+        ]:
+            self.assertIn(section, self.skill_md)
+
+        for requirement in [
+            "PowerPointのようなページ切り替え式にしない",
+            "1つのHTMLページを縦に連続スクロール",
+            "Apple公式サイトのような",
+            "画面幅いっぱいの背景",
+            "左側にLiquid Glass風のサイドバー",
+            "左下に経過時間タイマー",
+            "画面右下にLiquid Glass風の注釈UI",
+            "IntersectionObserver",
+            "sticky",
+            "prefers-reduced-motion",
+            "レスポンシブ",
+            "実ブラウザ",
+        ]:
+            self.assertIn(requirement, self.skill_md)
 
     def test_openai_interface_is_agent_ready(self):
         self.assertIn('display_name: "HTMLスライド"', self.openai_yaml)
