@@ -1,0 +1,4 @@
+interface:
+  display_name: "HTMLスライド"
+  short_description: "連続スクロール型のLiquid Glass HTMLスライドを設計・制作"
+  default_prompt: "Use $html-slides to create a continuous-scrolling HTML presentation with Liquid Glass navigation."
